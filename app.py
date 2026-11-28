@@ -1,7 +1,9 @@
+import os
 from pathlib import Path
 
 import streamlit as st
 
+from classifier import classifier_from_env
 from helpdesk import Helpdesk
 from storage import OUTCOMES, Store
 
@@ -10,7 +12,9 @@ ROOT = Path(__file__).resolve().parent
 
 @st.cache_resource
 def workspace():
-    return Helpdesk(Store(ROOT / "runtime" / "helpdesk.sqlite3"))
+    classifier = classifier_from_env()
+    path = os.environ.get("HELPDESK_DB_PATH") or ROOT / "runtime" / "helpdesk.sqlite3"
+    return Helpdesk(Store(path), classifier)
 
 
 def show_chat(desk, user_id, simulate_timeout):
@@ -109,6 +113,14 @@ def show_dashboard(desk, reviewer):
             st.caption(original["ticket_status"])
         if "retrieval_score" in original:
             st.caption(f"Retrieval score · {original['retrieval_score']}")
+        if original.get("blocked_article"):
+            st.caption(f"Withheld article · {original['blocked_article']}")
+        if original.get("suggestion"):
+            suggestion = original["suggestion"]
+            st.caption(
+                f"Classifier suggestion · {suggestion['category']} · "
+                f"{suggestion['urgency']} · {suggestion['intent'].replace('_', ' ')}"
+            )
 
     with st.expander("Override and audit history"):
         for entry in history:

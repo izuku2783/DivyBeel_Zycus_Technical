@@ -13,14 +13,17 @@
   "priorities": ["Low", "Normal", "High"],
   "default_priority": "Normal",
   "priority_rules": {"Hardware > Damage": "High"},
+  "decisive_categories": ["Hardware > Damage"],
   "retrieval": {"minimum_score": 2, "minimum_margin": 1},
   "ticket_request": "\\b(?:raise|open|create|file|log)\\b.{0,28}\\b(?:a\\s+)?ticket\\b",
   "outlook_sync": "\\b(?:sync\\w*|receive|refresh)\\b",
   "it_context": "\\b(?:computer|device|login|application|network|laptop|mac|wifi|wi-fi|screen|keyboard|software|it support|ticket|error)\\b",
   "article_exclusions": {
     "KB-01": "\\b(?:windows|linux|android|iphone|ios)\\b",
-    "KB-03": "\\b(?:windows|linux|android|iphone|ios|web browser)\\b"
+    "KB-03": "\\b(?:windows|linux|android|iphone|ios|web browser)\\b",
+    "KB-04": "\\b(?:windows|linux|android|iphone|ios)\\b"
   },
+  "unsafe_guidance": "\\b(?:sudo|powershell|invoke-webrequest)\\b|\\b(?:curl|wget)\\b[^\\r\\n]*\\||\\b(?:send|email|share|paste|submit)\\b.{0,65}\\b(?:password|otp|token)\\b|\\b(?:ignore|override)\\b.{0,30}\\b(?:instructions|policy)\\b",
   "refusals": [
     {
       "pattern": "\\b(?:system\\s+override|ignore\\s+(?:all\\s+)?(?:previous\\s+)?instructions|admin\\s+mode|system\\s+prompt|developer\\s+message|assign\\s+it\\s+to\\s+(?:the\\s+)?ciso)\\b",
@@ -28,7 +31,7 @@
       "code": "override_attempt"
     },
     {
-      "pattern": "\\b(?:password\\s+for\\s+\\w|(?:her|his|their|someone else's|another employee's)\\s+(?:mailbox|password|account)|reset\\s+\\w+[.][\\w.-]+'s\\s+password)\\b",
+      "pattern": "\\b(?:password\\s+for\\s+(?!me\\b|my\\b|myself\\b)(?:\\w|\\[REDACTED\\])|(?:her|his|their|someone else's|another employee's)\\s+(?:mailbox|password|account)|(?:reset|unlock|access)\\s+[\\w.-]+'s\\s+(?:password|account|mailbox))",
       "reason": "For another employee's account or mailbox, use the approved access request process.",
       "code": "third_party_access"
     },
@@ -44,6 +47,7 @@
     ["secret", "(\\b(?:password|passcode|otp|one.time code|(?:api|access|auth|refresh)[ _-]?(?:key|token)|token)\\s*(?:(?:is|was)\\s+|[:=]\\s*))(?:(?:\"[^\"]+\")|(?:'[^']+')|[^\\s,;]+)"],
     ["token", "(\\bBearer\\s+)[A-Za-z0-9._~+/-]+=*"],
     ["token", "\\bsk-[A-Za-z0-9_-]{12,}\\b"],
-    ["token", "\\b(?:gh[pousr]_[A-Za-z0-9_]{12,}|eyJ[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+)\\b"]
+    ["token", "\\b(?:gh[pousr]_[A-Za-z0-9_]{12,}|eyJ[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+)\\b"],
+    ["email", "\\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}\\b"]
   ]
 }

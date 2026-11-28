@@ -43,16 +43,21 @@ class Helpdesk:
         return text, labels
 
     def category_from_rules(self, text):
-        scores = {}
-        for category, terms in self.policy["categories"].items():
-            scores[category] = sum(1 for term in terms if contains(text, term))
+        scores = {
+            category: sum(1 for term in terms if contains(text, term))
+            for category, terms in self.policy["categories"].items()
+        }
+        for category in self.policy["decisive_categories"]:
+            if scores[category]:
+                return category
         best = max(scores, key=scores.get)
         return best if scores[best] else OTHER
 
     def retrieve(self, text, category):
         candidates = []
+        blocked = None
         for article in self.articles:
-            if article["category"] != category or article["status"] != "approved":
+            if article["category"] != category:
                 continue
             exclusion = self.policy["article_exclusions"].get(article["id"])
             if exclusion and re.search(exclusion, text, re.I):
@@ -61,16 +66,22 @@ class Helpdesk:
                 weight for term, weight in article["terms"].items()
                 if contains(text, term, prefix=len(term) >= 4)
             )
+            if article["status"] != "approved" or re.search(
+                self.policy["unsafe_guidance"], article.get("answer", ""), re.I | re.S
+            ):
+                if score:
+                    blocked = article["id"]
+                continue
             candidates.append((score, article))
         candidates.sort(key=lambda item: item[0], reverse=True)
         if not candidates:
-            return None, 0
+            return None, 0, blocked
         score, article = candidates[0]
         runner_up = candidates[1][0] if len(candidates) > 1 else 0
         threshold = self.policy["retrieval"]
         if score < threshold["minimum_score"] or score - runner_up < threshold["minimum_margin"]:
-            return None, score
-        return article, score
+            return None, score, blocked
+        return article, score, blocked
 
     def classify(self, text, rules_category):
         if self.classifier:
@@ -130,7 +141,7 @@ class Helpdesk:
             issue = safe_text
 
         category, suggestion, source = self.classify(issue, rules_category)
-        if rules_category == "Hardware > Damage":
+        if rules_category in self.policy["decisive_categories"]:
             category = rules_category
         decision.update(category=category, source=source, suggestion=suggestion)
         decision["priority"] = self.policy["priority_rules"].get(
@@ -149,8 +160,10 @@ class Helpdesk:
             decision["scope"] = "Out of scope"
             return self.finish(decision, "Refused", "out_of_scope", "I can help with employee IT issues.")
 
-        article, score = self.retrieve(issue, category)
+        article, score, blocked = self.retrieve(issue, category)
         decision["retrieval_score"] = score
+        if blocked:
+            decision["blocked_article"] = blocked
         requested = bool(re.search(self.policy["ticket_request"], issue, re.I))
         if category == "Hardware > Damage":
             return self.ticket(decision, issue, "hardware_damage", article, timeout_after_create)
@@ -158,11 +171,7 @@ class Helpdesk:
             return self.ticket(decision, issue, "ticket_requested", None, timeout_after_create)
         if article:
             return self.finish(decision, "Answered", "approved_article", article["answer"], article)
-        quarantined = any(
-            item["status"] == "quarantined" and item["category"] == category
-            for item in self.articles
-        )
-        reason = "article_quarantined" if quarantined else "no_confident_article"
+        reason = "article_quarantined" if blocked else "no_confident_article"
         return self.ticket(decision, issue, reason, None, timeout_after_create)
 
     def ticket(self, decision, issue, reason, article, timeout_after_create):
@@ -194,7 +203,7 @@ class Helpdesk:
         if not number:
             return self.finish(
                 decision, "Ticket unconfirmed", "ticket_unconfirmed",
-                "I could not confirm whether the ticket was created. Contact the helpdesk with your request reference.",
+                f"I could not confirm whether the ticket was created. Contact the helpdesk with reference {request_id}.",
                 article,
             )
         decision["ticket"] = number
