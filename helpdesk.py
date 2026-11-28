@@ -91,9 +91,10 @@ class Helpdesk:
                 urgency = suggestion.get("urgency")
                 intent = suggestion.get("intent")
                 if category in self.categories and urgency in self.priorities and intent in INTENTS:
+                    validated = {"category": category, "urgency": urgency, "intent": intent}
                     if category == OTHER:
                         category = rules_category
-                    return category, suggestion, source
+                    return category, validated, source
                 return rules_category, {}, "Rules fallback · invalid classifier output"
             return rules_category, {}, source
         return rules_category, {}, "Rules fallback · classifier unavailable"

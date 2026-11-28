@@ -1,4 +1,5 @@
 import os
+from html import escape
 from pathlib import Path
 
 import streamlit as st
@@ -73,18 +74,7 @@ def show_dashboard(desk, reviewer):
     if not visible:
         st.info("No conversations match these filters.")
         return
-    st.dataframe(
-        [
-            {
-                "Employee": row["user_id"], "Outcome": row["outcome"], "Category": row["category"],
-                "Priority": row["priority"], "Scope": row["scope"],
-                "Evidence": " · ".join(filter(None, (row.get("article"), row.get("ticket")))) or "—",
-                "Reason": row["reason"].replace("_", " "), "Decision source": row["source"],
-            }
-            for _, row, _ in visible
-        ],
-        hide_index=True, width="stretch",
-    )
+    show_decision_table(visible)
 
     by_id = {row["request_id"]: (original, row, history) for original, row, history in visible}
     selected = st.selectbox(
@@ -149,6 +139,24 @@ def show_dashboard(desk, reviewer):
                 st.error(str(error))
             else:
                 st.rerun()
+
+
+def show_decision_table(rows):
+    headers = ("Employee", "Outcome", "Category", "Priority", "Scope", "Evidence", "Reason", "Decision source")
+    heading = "".join(f'<th scope="col" style="text-align:left">{label}</th>' for label in headers)
+    body = []
+    for _, row, _ in rows:
+        evidence = " · ".join(filter(None, (row.get("article"), row.get("ticket"))))
+        values = (
+            row["user_id"], row["outcome"], row["category"], row["priority"], row["scope"],
+            evidence or "—", row["reason"].replace("_", " "), row["source"],
+        )
+        body.append("<tr>" + "".join(f"<td>{escape(value)}</td>" for value in values) + "</tr>")
+    st.html(
+        '<div style="overflow-x:auto">'
+        '<table aria-label="Conversation decisions" style="width:100%;min-width:760px">'
+        f"<thead><tr>{heading}</tr></thead><tbody>{''.join(body)}</tbody></table></div>"
+    )
 
 
 def main():

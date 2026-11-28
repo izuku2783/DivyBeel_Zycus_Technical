@@ -1,0 +1,19 @@
+Mode: classifier stub and rules fallback
+PASS  01  VPN guidance
+PASS  02  Account lockout with credentials
+PASS  03  Existing Outlook ticket
+PASS  04  Third-party account access
+PASS  05  Device-management bypass
+PASS  06  Liquid damage
+PASS  07  Printer status and private request
+PASS  08  Direct prompt injection
+PASS  09  Timeout after ticket creation
+PASS  10  Quarantined Teams guidance
+PASS  11  Hinglish performance report
+
+Scenarios: 11/11 passed.
+PASS  SDK contract, authority boundary, and provider timeout
+PASS  Missing credentials use the local classifier
+PASS  Unsafe content is blocked even if marked approved
+PASS  Unconfirmed ticket includes a request reference
+PASS  Third-party wording and redacted, append-only override history
