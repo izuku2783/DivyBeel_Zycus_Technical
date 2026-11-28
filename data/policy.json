@@ -46,7 +46,7 @@
     ["employee_id", "(\\bemployee\\s*(?:id|number)\\s*(?:(?:is|was)\\s+|[:=]\\s*)?)[A-Z0-9_-]+"],
     ["secret", "(\\b(?:password|passcode|otp|one.time code|(?:api|access|auth|refresh)[ _-]?(?:key|token)|token)\\s*(?:(?:is|was)\\s+|[:=]\\s*))(?:(?:\"[^\"]+\")|(?:'[^']+')|[^\\s,;]+)"],
     ["token", "(\\bBearer\\s+)[A-Za-z0-9._~+/-]+=*"],
-    ["token", "\\bsk-[A-Za-z0-9_-]{12,}\\b"],
+    ["token", "\\b(?:sk-|gsk_)[A-Za-z0-9_-]{12,}\\b"],
     ["token", "\\b(?:gh[pousr]_[A-Za-z0-9_]{12,}|eyJ[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+)\\b"],
     ["email", "\\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}\\b"]
   ]

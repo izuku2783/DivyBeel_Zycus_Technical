@@ -6,7 +6,7 @@ from uuid import uuid4
 from storage import OUTCOMES, TicketTimeout
 
 DATA = Path(__file__).parent / "data"
-INTENTS = {"it_issue", "ticket_request", "out_of_scope", "restricted"}
+INTENTS = ("it_issue", "ticket_request", "out_of_scope", "restricted")
 OTHER = "Other"
 
 

@@ -14,4 +14,4 @@
 | The initial retrieval implementation trusted the article's `approved` flag alone. A wrongly approved article could have been displayed directly. | Quarantined KB-07 and added a content check before display. The integration check marks a synthetic password-request article approved and confirms that the app withholds it. |
 | The initial unconfirmed ticket reply told users to contact helpdesk with a reference but never showed it. | Included the request ID in the reply. The failure-path test checks that users see the reference even when no ticket can be confirmed. |
 
-The default verification uses a classifier stub, a mocked SDK, and the local fallback. These checks describe failures in AI-generated implementation and design. Live model behavior needs a separate evaluation run.
+The default verification uses a classifier stub, mocked provider responses, and the local fallback. The live evaluation uses the configured provider and synthetic issues.
