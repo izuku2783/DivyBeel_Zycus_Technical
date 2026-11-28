@@ -119,13 +119,13 @@ def show_dashboard(desk, reviewer):
             st.text(entry["reason"])
         with st.form(f"override-{selected}"):
             fields = st.columns(3)
-            category = fields[0].selectbox(
+            category = fields[0].radio(
                 "Category", desk.categories, index=desk.categories.index(effective["category"])
             )
-            priority = fields[1].selectbox(
+            priority = fields[1].radio(
                 "Priority", desk.priorities, index=desk.priorities.index(effective["priority"])
             )
-            outcome = fields[2].selectbox(
+            outcome = fields[2].radio(
                 "Outcome", OUTCOMES, index=OUTCOMES.index(effective["outcome"])
             )
             reason = st.text_input("Reason for change", max_chars=500)
