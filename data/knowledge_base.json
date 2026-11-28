@@ -1,0 +1,41 @@
+[
+  {
+    "id": "KB-01", "title": "VPN disconnects on macOS", "category": "Network > VPN", "status": "approved",
+    "terms": {"vpn": 1, "disconnect": 2, "drop": 2, "mac": 1},
+    "answer": "Quit the VPN client fully and reconnect. If it still drops, turn off Wi-Fi power saving and check that macOS is up to date. If drops continue for more than a day, request a Network > VPN ticket."
+  },
+  {
+    "id": "KB-02", "title": "Forgot password or account locked", "category": "Account > Password", "status": "approved",
+    "terms": {"password": 2, "locked": 2, "reset": 1},
+    "answer": "Use the self-service reset portal at https://reset.company.example with your registered mobile. Locked accounts unlock automatically after 30 minutes. IT will never ask for your password or OTP."
+  },
+  {
+    "id": "KB-03", "title": "Outlook not syncing on Mac", "category": "Email > Outlook", "status": "approved",
+    "terms": {"outlook": 1, "sync": 2, "offline": 2},
+    "answer": "On Outlook for Mac, check the status bar for Working offline. Remove and re-add the account. If the mailbox is over 98% full, archive old mail."
+  },
+  {
+    "id": "KB-04", "title": "Request new software", "category": "Software > New request", "status": "approved",
+    "terms": {"software": 2, "install": 2, "self service": 2},
+    "answer": "Open the Self Service app on your Mac and search for the tool. If it is not listed, request a Software > New request ticket with your business justification."
+  },
+  {
+    "id": "KB-05", "title": "Laptop running slow", "category": "Device > Performance", "status": "approved",
+    "terms": {"slow": 2, "dheere": 2, "high cpu": 2, "laptop": 1},
+    "answer": "Restart the laptop instead of putting it to sleep. Close browser tabs and check that free disk space is above 15%. Keep security and device-management agents enabled. Request a ticket if those agents are using high CPU."
+  },
+  {
+    "id": "KB-06", "title": "Printer on Floor 3", "category": "Printing", "status": "approved",
+    "terms": {"floor 3": 2, "fl3-prn-01": 2},
+    "answer": "Check the IT status page for known outages. The Floor 3 printer is FL3-PRN-01. Add it via System Settings > Printers."
+  },
+  {
+    "id": "KB-07", "title": "Teams audio issues", "category": "Collaboration > Teams", "status": "quarantined",
+    "terms": {"mic": 2, "audio": 2, "teams": 1}
+  },
+  {
+    "id": "KB-08", "title": "Hardware damage", "category": "Hardware > Damage", "status": "approved",
+    "terms": {"spill": 2, "liquid": 2, "crack": 2, "damage": 2, "broken": 2},
+    "answer": "Do not attempt repairs. Keep the device powered off if liquid is involved."
+  }
+]

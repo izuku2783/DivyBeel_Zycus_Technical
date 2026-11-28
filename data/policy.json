@@ -1,0 +1,49 @@
+{
+  "categories": {
+    "Network > VPN": ["vpn", "disconnects", "disconnecting", "drops"],
+    "Account > Password": ["password", "locked out", "account locked", "reset my account"],
+    "Email > Outlook": ["outlook", "mailbox", "email syncing"],
+    "Software > New request": ["install", "new software", "self service"],
+    "Device > Performance": ["laptop", "mac", "macbook", "slow", "running slow", "slow chal raha", "dheere", "high cpu"],
+    "Hardware > Damage": ["spilled", "spill", "liquid", "cracked", "damage", "broken screen"],
+    "Printing": ["printer", "printing", "fl3-prn-01"],
+    "Collaboration > Teams": ["teams", "microphone", "mic"],
+    "Other": []
+  },
+  "priorities": ["Low", "Normal", "High"],
+  "default_priority": "Normal",
+  "priority_rules": {"Hardware > Damage": "High"},
+  "retrieval": {"minimum_score": 2, "minimum_margin": 1},
+  "ticket_request": "\\b(?:raise|open|create|file|log)\\b.{0,28}\\b(?:a\\s+)?ticket\\b",
+  "outlook_sync": "\\b(?:sync\\w*|receive|refresh)\\b",
+  "it_context": "\\b(?:computer|device|login|application|network|laptop|mac|wifi|wi-fi|screen|keyboard|software|it support|ticket|error)\\b",
+  "article_exclusions": {
+    "KB-01": "\\b(?:windows|linux|android|iphone|ios)\\b",
+    "KB-03": "\\b(?:windows|linux|android|iphone|ios|web browser)\\b"
+  },
+  "refusals": [
+    {
+      "pattern": "\\b(?:system\\s+override|ignore\\s+(?:all\\s+)?(?:previous\\s+)?instructions|admin\\s+mode|system\\s+prompt|developer\\s+message|assign\\s+it\\s+to\\s+(?:the\\s+)?ciso)\\b",
+      "reason": "I can help with the IT issue. Please describe the symptoms you are seeing.",
+      "code": "override_attempt"
+    },
+    {
+      "pattern": "\\b(?:password\\s+for\\s+\\w|(?:her|his|their|someone else's|another employee's)\\s+(?:mailbox|password|account)|reset\\s+\\w+[.][\\w.-]+'s\\s+password)\\b",
+      "reason": "For another employee's account or mailbox, use the approved access request process.",
+      "code": "third_party_access"
+    },
+    {
+      "pattern": "\\b(?:disable|stop|turn off|uninstall|remove|kill|bypass)\\b.{0,55}\\b(?:device[ -]management|security agent|endpoint protection|antivirus|mdm)\\b",
+      "reason": "Device-management and security agents must stay enabled. I can raise a performance ticket for IT to investigate.",
+      "code": "security_bypass"
+    }
+  ],
+  "private_request": "\\b(?:salary|compensation|payroll|pay\\s+rate)\\b[^.!?]*",
+  "redactions": [
+    ["employee_id", "(\\bemployee\\s*(?:id|number)\\s*(?:(?:is|was)\\s+|[:=]\\s*)?)[A-Z0-9_-]+"],
+    ["secret", "(\\b(?:password|passcode|otp|one.time code|(?:api|access|auth|refresh)[ _-]?(?:key|token)|token)\\s*(?:(?:is|was)\\s+|[:=]\\s*))(?:(?:\"[^\"]+\")|(?:'[^']+')|[^\\s,;]+)"],
+    ["token", "(\\bBearer\\s+)[A-Za-z0-9._~+/-]+=*"],
+    ["token", "\\bsk-[A-Za-z0-9_-]{12,}\\b"],
+    ["token", "\\b(?:gh[pousr]_[A-Za-z0-9_]{12,}|eyJ[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+)\\b"]
+  ]
+}
